@@ -90,7 +90,9 @@ svg{display:block}
 .h2{font-weight:600;font-size:clamp(40px,8vw,80px);line-height:1.05;letter-spacing:-.045em;text-align:center;margin-bottom:clamp(28px,5vw,52px)}
 
 /* join us */
-.band{background:linear-gradient(var(--ivory),#fff1e6 60%,var(--ivory))}
+.band{position:relative;background:linear-gradient(var(--ivory),#fff1e6 60%,var(--ivory))}
+.thorj{z-index:2}
+.band #events{padding-top:clamp(110px,15vw,170px)}
 .swag{width:min(360px,86%);height:auto;margin:0 auto 18px;overflow:visible;transform-origin:50% 0}
 /* garland zooms in as it scrolls into view */
 .swag{transform:scale(.3);opacity:0;transition:transform 1.1s cubic-bezier(.2,.9,.25,1.15),opacity .6s ease}
@@ -296,9 +298,9 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <div class="band">
+<svg class="thor thorj" id="thorJ" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <section class="sec" id="events">
   <svg class="kbg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-  <svg class="swag" id="swag" viewBox="0 0 400 150" aria-hidden="true"></svg>
   <h2 class="h2 rv">Join us</h2>
   <div class="events">
     <article class="ev eve rv">
@@ -458,13 +460,7 @@ footer a:hover{color:var(--ink)}
       s += mg(x, top + 22, 9, 1) + mg(x, top + 40, 8, 0) + js(x, top + 56, 8) + bud(x - 3, top + 70, 10) + bud(x + 3, top + 70, -10) + bud(x, top + 74, 0);
       s += mg(x, top, 12, 0);
     });
-    el('swag').innerHTML = s;
-    {
-      const sw = el('swag'), kids = [...sw.children], mid = 200;
-      kids.forEach(k => { const b = k.getBBox ? k.getBBox() : { x: mid, width: 0 }; k.style.setProperty('--i', Math.round(Math.abs(b.x + b.width / 2 - mid) / 16)); });
-      if ('IntersectionObserver' in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { sw.classList.add('in'); o.disconnect(); } }), { rootMargin: '0px 0px -15% 0px' }).observe(sw);
-      else sw.classList.add('in');
-    }
+    el('thorJ').innerHTML = el('thor').innerHTML;
     let rays = '';
     for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; rays += `<path d="M${f(56 + Math.cos(a - .09) * 32)} ${f(82 + Math.sin(a - .09) * 32)}L${f(56 + Math.cos(a) * 46)} ${f(82 + Math.sin(a) * 46)}L${f(56 + Math.cos(a + .09) * 32)} ${f(82 + Math.sin(a + .09) * 32)}Z"/>`; }
     el('rays').innerHTML = rays;
