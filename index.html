@@ -256,9 +256,9 @@ footer a:hover{color:var(--ink)}
 .ttl .n span:nth-child(2){margin:-.08em -.8em -.16em}
 @media (min-width:900px){.ttl .n span:nth-child(2){margin:-.12em -1em -.22em}}
 
-/* cover: label closer to the leaves, more room above the names */
-@media (max-width:899px){.ttl{padding-top:calc(max(60px,7svh) - 18px + env(safe-area-inset-top))}}
-.ttl .k{margin-bottom:14px}
+/* cover: "Wedding invitation" sits with equal space to the leaf tips above and the names below */
+.ttl{padding-top:calc(clamp(66px,9vw,112px)*.73 + 22px + env(safe-area-inset-top))}
+.ttl .k{margin-bottom:9px}
 </style>
 </head>
 <body>
