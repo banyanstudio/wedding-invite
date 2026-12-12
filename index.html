@@ -233,6 +233,15 @@ footer a:hover{color:var(--ink)}
 
 /* event labels (Reception, Wedding) a little bigger */
 .ev .k{font-size:16px;letter-spacing:.14em}
+
+/* size fixes */
+@media (min-width:900px){.ttl .n span{display:inline}.ttl .n span:nth-child(2){margin:0 -.2em}}
+@media (max-height:520px) and (orientation:landscape){
+  .scn{top:56px}
+  .paper{padding:58px 8vw 16px}
+  .lead.l1,.lead.l2{font-size:clamp(16px,4.4svh,20px);line-height:1.35;max-width:46ch}
+  .inner .sprig{margin:8px auto;height:20px}
+}
 </style>
 </head>
 <body>
@@ -369,10 +378,6 @@ footer a:hover{color:var(--ink)}
 
 <div class="petals" id="petals" aria-hidden="true"></div>
 
-<footer>
-  <svg viewBox="-14 -14 28 28" aria-hidden="true"><use href="#jas" x="-12" y="-12" width="24" height="24"/></svg>
-  <a href="#top">Back to top</a>
-</footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bleaf" viewBox="0 0 160 460"></symbol>
@@ -387,6 +392,13 @@ footer a:hover{color:var(--ink)}
   const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const f = n => n.toFixed(1);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* always open on the first screen, even after reload or back/forward */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const toTop = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); scrollTo(0, 0); };
+  toTop();
+  addEventListener('load', toTop);
+  addEventListener('pageshow', e => { if (e.persisted) toTop(); });
 
   /* ---------- filled flowers ---------- */
   let ruf = '';
