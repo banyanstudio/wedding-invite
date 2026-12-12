@@ -250,6 +250,11 @@ footer a:hover{color:var(--ink)}
 .stage.opened .cover *{animation-play-state:paused!important}
 /* chakras and lamps only spin while on screen */
 .kbg.idle,.idle .fl,.idle .gl,.idle .tw{animation-play-state:paused!important}
+
+/* Great Vibes swashes (the S of Sharmili) reach far left: give the gradient text room so nothing is clipped */
+.ttl .n span{padding:.12em .8em .22em;margin:-.12em -.8em -.22em}
+.ttl .n span:nth-child(2){margin:-.08em -.8em -.16em}
+@media (min-width:900px){.ttl .n span:nth-child(2){margin:-.12em -1em -.22em}}
 </style>
 </head>
 <body>
