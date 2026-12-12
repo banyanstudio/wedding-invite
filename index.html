@@ -243,6 +243,13 @@ footer a:hover{color:var(--ink)}
   .lead.l1,.lead.l2{font-size:clamp(16px,4.4svh,20px);line-height:1.35;max-width:46ch}
   .inner .sprig{margin:8px auto;height:20px}
 }
+
+/* performance: no blur filters on layers that move while scrolling */
+.cover .lights,.ttl .n{filter:none}
+/* nothing on the cover animates once it has opened and faded away */
+.stage.opened .cover *{animation-play-state:paused!important}
+/* chakras and lamps only spin while on screen */
+.kbg.idle,.idle .fl,.idle .gl,.idle .tw{animation-play-state:paused!important}
 </style>
 </head>
 <body>
@@ -429,8 +436,11 @@ footer a:hover{color:var(--ink)}
       t += leaf(x, 9, (R() - .5) * 10, .92 + R() * .2);
       flowers += mg(x + 22, 13, 10.5, i % 2) + `<path d="M${x + 22} 23v16" stroke="#e8a24a" stroke-width="1.2"/>` + mg(x + 22, 44, 7.5, !(i % 2));
     }
-    el('thor').innerHTML = t + flowers;
-    el('lights').innerHTML = t + flowers;
+    const NS = 'http://www.w3.org/2000/svg', sym = document.createElementNS(NS, 'symbol');
+    sym.id = 'thorS'; sym.setAttribute('viewBox', '0 0 1600 130'); sym.innerHTML = t + flowers;
+    document.querySelector('svg[width="0"]').appendChild(sym);
+    const useT = '<use href="#thorS" width="1600" height="130"/>';
+    el('thor').innerHTML = el('lights').innerHTML = useT;
   }
 
   /* ---------- small jasmine sprig under the names ---------- */
@@ -476,7 +486,7 @@ footer a:hover{color:var(--ink)}
       s += mg(x, top + 22, 9, 1) + mg(x, top + 40, 8, 0) + js(x, top + 56, 8) + bud(x - 3, top + 70, 10) + bud(x + 3, top + 70, -10) + bud(x, top + 74, 0);
       s += mg(x, top, 12, 0);
     });
-    el('thorJ').innerHTML = el('thorV').innerHTML = el('thor').innerHTML;
+    el('thorJ').innerHTML = el('thorV').innerHTML = el('thor').innerHTML;  /* <use>, not a copy */
     let rays = '';
     for (let i = 0; i < 9; i++) { const a = Math.PI + i / 8 * Math.PI; rays += `<path d="M${f(56 + Math.cos(a - .09) * 32)} ${f(82 + Math.sin(a - .09) * 32)}L${f(56 + Math.cos(a) * 46)} ${f(82 + Math.sin(a) * 46)}L${f(56 + Math.cos(a + .09) * 32)} ${f(82 + Math.sin(a + .09) * 32)}Z"/>`; }
     el('rays').innerHTML = rays;
@@ -675,6 +685,10 @@ footer a:hover{color:var(--ink)}
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener('scroll', ask, { passive: true });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)), { rootMargin: '100px' });
+    document.querySelectorAll('.kbg, .sec').forEach(x => io.observe(x));
+  }
   addEventListener('resize', () => { layout(); last = -1; ask(); });
   still.addEventListener?.('change', () => { last = -1; ask(); });
   layout();
