@@ -81,7 +81,9 @@ svg{display:block}
 @keyframes gl{from{opacity:.65}to{opacity:1}}
 .tw{animation:tw 2.8s ease-in-out infinite alternate}
 @keyframes tw{from{opacity:1}to{opacity:.25}}
-.opened .cover,.opened .flash{visibility:hidden}
+/* once opened the cover is fully transparent and lets taps through. Not visibility:hidden: in Chrome that made
+   the temple and background come back missing or in tiles when scrolling back up */
+.opened .cover,.opened .flash{pointer-events:none}
 .opened .cover *,.opened .hint svg{animation-play-state:paused}
 
 /* ================= petals ================= */
@@ -276,10 +278,6 @@ footer a:hover{color:var(--ink)}
   .ttl .n{font-size:min(15vw,50px)}
 }
 
-/* Chrome: the 9x door zoom re-drew the whole cover at 9x size and ran out of GPU memory,
-   so after scrolling back up the temple and background came back missing or in tiles.
-   Keeping the cover as one cached layer (will-change:transform) zooms the existing picture instead. */
-.cover{will-change:transform,opacity}
 </style>
 </head>
 <body>
