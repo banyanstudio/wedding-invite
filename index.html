@@ -7,7 +7,9 @@
 <title>Deepan &amp; Sharmili wedding</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Marcellus&family=Montserrat:wght@300;400;500;600&display=swap">
+<!-- Great Vibes is only used for the names, so ask Google for just those letters (about 3 KB instead of about 40 KB) -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&text=Deepan%20%26Sharmili&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Montserrat:wght@400;500;600&display=swap">
 <style>
 :root{
   --ivory:#fffaf3;--peach:#ffe3cf;--blush:#fbe1df;--ink:#2b1d1c;--sub:#7b6762;--line:#f0e1d6;
@@ -728,7 +730,7 @@ footer a:hover{color:var(--ink)}
     if (ist > '2027-02-11') u = 'Happily married on Feb 11';
     else if (ist === '2027-02-11') u = 'It’s Wedding day';
     else if (ist === '2027-02-10') u = 'It’s Reception day';
-    else { n = Math.max(1, Math.round((Date.UTC(2027, 1, 11) - Date.parse(ist)) / 864e5)); u = n === 1 ? 'day to go' : 'days to go'; } /* whole calendar days in India time, changes at midnight IST */
+    else { n = Math.max(1, Math.round((Date.UTC(2027, 1, 10) - Date.parse(ist)) / 864e5)); u = n === 1 ? 'day to go' : 'days to go'; } /* whole days in India time to the Reception (10 Feb), changes at midnight IST */
     el('cdN').hidden = !n;
     el('cdN').textContent = n;
     el('cdU').textContent = u;
