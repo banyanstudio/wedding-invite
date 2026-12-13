@@ -13,16 +13,6 @@
 @font-face{font-family:"Marcellus";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/marcellus-latin.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin.woff2) format("woff2")}
 
-/* very small phones (iPhone SE 1st gen, 320px): keep button icons and names clear */
-@media (max-width:340px){
-  .btns{gap:8px}
-  .btns .btn{padding:0 10px;font-size:15px;gap:5px}
-  .btns .btn svg{flex:none}
-}
-@media (max-height:600px) and (orientation:portrait){
-  .ttl{gap:12px}
-  .ttl .n{font-size:min(15vw,50px)}
-}
 </style>
 <style>
 :root{
@@ -275,6 +265,17 @@ footer a:hover{color:var(--ink)}
 /* cover: "Wedding invitation" sits with equal space to the leaf tips above and the names below */
 .ttl{padding-top:calc(clamp(66px,9vw,112px)*.73 + 22px + env(safe-area-inset-top))}
 .ttl .k{margin-bottom:9px}
+/* very small phones (iPhone SE 1st gen, 320px): keep button icons and names clear */
+@media (max-width:340px){
+  .btns{gap:8px}
+  .btns .btn{padding:0 10px;font-size:15px;gap:5px}
+  .btns .btn svg{flex:none}
+}
+@media (max-height:600px) and (orientation:portrait){
+  .ttl{gap:12px}
+  .ttl .n{font-size:min(15vw,50px)}
+}
+
 </style>
 </head>
 <body>
