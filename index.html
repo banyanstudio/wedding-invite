@@ -261,8 +261,8 @@ footer a:hover{color:var(--ink)}
 
 /* shooting stars: thin gold streaks rising from bottom left to top right */
 .ss{position:absolute;left:var(--x);top:var(--y);z-index:0;transform:rotate(-28deg);transform-origin:0 50%;pointer-events:none}
-.ss i{position:absolute;display:block;width:110px;height:2px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#e0a24a,#f6cf7d 20%,rgba(246,207,125,0));box-shadow:0 0 6px #f3c06a;animation:ssfly 8s cubic-bezier(.3,.1,.4,1) var(--dl) infinite}
-@keyframes ssfly{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:1}24%{transform:translate3d(300px,0,0);opacity:0}100%{transform:translate3d(300px,0,0);opacity:0}}
+.ss i{position:absolute;display:block;width:110px;height:2px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#e0a24a,#f6cf7d 20%,rgba(246,207,125,0));box-shadow:0 0 6px #f3c06a;animation:ssfly 20s cubic-bezier(.3,.1,.4,1) var(--dl) infinite}
+@keyframes ssfly{0%{transform:translate3d(0,0,0);opacity:0}1.5%{opacity:1}9%{transform:translate3d(300px,0,0);opacity:0}100%{transform:translate3d(300px,0,0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ss{display:none}}
 
 /* Great Vibes swashes (the S of Sharmili) reach far left: give the gradient text room so nothing is clipped */
@@ -334,8 +334,8 @@ footer a:hover{color:var(--ink)}
       <svg class="stars" id="stars" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMin slice"></svg>
       <svg class="lights" id="lights" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice"></svg>
       <svg class="kbg kcov" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-      <span class="ss" style="--x:-4%;--y:60%;--dl:1.2s"><i></i></span>
-      <span class="ss" style="--x:66%;--y:40%;--dl:5.2s"><i></i></span>
+      <span class="ss" style="--x:-4%;--y:60%;--dl:1.5s"><i></i></span>
+      <span class="ss" style="--x:66%;--y:40%;--dl:11.5s"><i></i></span>
       <div class="scn" id="scn">
         <svg class="ly" id="L1" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"></svg>
         <svg class="ly" id="L2" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"></svg>
