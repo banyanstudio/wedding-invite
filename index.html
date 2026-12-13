@@ -722,14 +722,13 @@ footer a:hover{color:var(--ink)}
   }
 
   /* ---------- countdown (v2 logic): days to go, Reception day, Wedding day, then married. India time. ---------- */
-  const T = Date.UTC(2027, 1, 11, 2, 0); /* 11 Feb 2027, 7:30 AM IST */
   const tick = (now = Date.now()) => {
     const ist = new Date(now + 5.5 * 36e5).toISOString().slice(0, 10);
     let n = '', u;
     if (ist > '2027-02-11') u = 'Happily married on Feb 11';
     else if (ist === '2027-02-11') u = 'It’s Wedding day';
     else if (ist === '2027-02-10') u = 'It’s Reception day';
-    else { n = Math.max(1, Math.floor((T - now) / 864e5)); u = n === 1 ? 'day to go' : 'days to go'; }
+    else { n = Math.max(1, Math.round((Date.UTC(2027, 1, 11) - Date.parse(ist)) / 864e5)); u = n === 1 ? 'day to go' : 'days to go'; } /* whole calendar days in India time, changes at midnight IST */
     el('cdN').hidden = !n;
     el('cdN').textContent = n;
     el('cdU').textContent = u;
