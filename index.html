@@ -261,9 +261,10 @@ footer a:hover{color:var(--ink)}
 
 /* shooting stars: thin gold streaks rising from bottom left to top right */
 .ss{position:absolute;left:var(--x);top:var(--y);z-index:0;transform:rotate(-28deg);transform-origin:0 50%;pointer-events:none}
-.ss i{position:absolute;display:block;width:110px;height:2px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#e0a24a,#f6cf7d 20%,rgba(246,207,125,0));box-shadow:0 0 6px #f3c06a;animation:ssfly 20s cubic-bezier(.3,.1,.4,1) var(--dl) infinite}
-@keyframes ssfly{0%{transform:translate3d(0,0,0);opacity:0}1.5%{opacity:1}9%{transform:translate3d(300px,0,0);opacity:0}100%{transform:translate3d(300px,0,0);opacity:0}}
+.ss i{position:absolute;display:block;width:clamp(110px,14vw,220px);height:2.5px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#fff3d6,#d08a35 8%,#e2a64e 35%,rgba(226,166,78,0));box-shadow:0 0 7px #e9a650;animation:ssfly 10s cubic-bezier(.3,.1,.4,1) var(--dl) infinite}
+@keyframes ssfly{0%{transform:translate3d(0,0,0);opacity:0}3%{opacity:1}14%{opacity:1}22%{transform:translate3d(max(300px,65vw),0,0);opacity:0}100%{transform:translate3d(max(300px,65vw),0,0);opacity:0}}
 @media (prefers-reduced-motion:reduce){.ss{display:none}}
+@media (min-width:900px){.ss{transform:rotate(-18deg)}.ss+.ss{top:38%}}
 
 /* Great Vibes swashes (the S of Sharmili) reach far left: give the gradient text room so nothing is clipped */
 .ttl .n span{padding:.12em .8em .22em;margin:-.12em -.8em -.22em}
@@ -334,8 +335,8 @@ footer a:hover{color:var(--ink)}
       <svg class="stars" id="stars" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMin slice"></svg>
       <svg class="lights" id="lights" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice"></svg>
       <svg class="kbg kcov" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
-      <span class="ss" style="--x:-4%;--y:60%;--dl:1.5s"><i></i></span>
-      <span class="ss" style="--x:66%;--y:40%;--dl:11.5s"><i></i></span>
+      <span class="ss" style="--x:-6%;--y:54%;--dl:1.5s"><i></i></span>
+      <span class="ss" style="--x:22%;--y:30%;--dl:6.5s"><i></i></span>
       <div class="scn" id="scn">
         <svg class="ly" id="L1" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"></svg>
         <svg class="ly" id="L2" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"></svg>
