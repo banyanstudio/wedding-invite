@@ -276,6 +276,10 @@ footer a:hover{color:var(--ink)}
   .ttl .n{font-size:min(15vw,50px)}
 }
 
+/* Chrome: the 9x door zoom re-drew the whole cover at 9x size and ran out of GPU memory,
+   so after scrolling back up the temple and background came back missing or in tiles.
+   Keeping the cover as one cached layer (will-change:transform) zooms the existing picture instead. */
+.cover{will-change:transform,opacity}
 </style>
 </head>
 <body>
