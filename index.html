@@ -268,6 +268,19 @@ footer a:hover{color:var(--ink)}
 @media (min-width:1100px){.bird{--s0:1.4}}
 @media (max-width:700px){.bird.b1{--x1:4vw}.bird.b2{--x1:62vw}}
 
+/* portrait only: a phone held sideways sees a "turn your phone upright" note (web pages can't lock rotation) */
+.rot{display:none}
+@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
+  html,body{overflow:hidden;height:100%}
+  main{visibility:hidden}
+  .rot{display:flex;position:fixed;inset:0;z-index:100;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;
+    background:linear-gradient(#fffaf3,#fff1e6 45%,#ffe3cf);color:#8a3a3a;font-family:var(--sans)}
+  .rot svg{width:64px;height:64px;animation:rotph 2.4s ease-in-out infinite}
+  .rot .rn{font-family:var(--disp);font-size:34px;line-height:1.1;color:#a3364a}
+  .rot p{margin:0;font-size:15px;letter-spacing:.04em;color:#7a4a3a}
+}
+@keyframes rotph{0%,25%{transform:rotate(-90deg)}55%,100%{transform:rotate(0)}}
+
 /* Great Vibes swashes (the S of Sharmili) reach far left: give the gradient text room so nothing is clipped */
 .ttl .n span{padding:.12em .8em .22em;margin:-.12em -.8em -.22em}
 .ttl .n span:nth-child(2){margin:-.08em -.8em -.16em}
@@ -290,6 +303,7 @@ footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="rot" role="alert"><svg viewBox="0 0 48 48" fill="none" stroke="#c4893a" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="14" y="4" width="20" height="40" rx="4"/><path d="M21 39h6"/></svg><div class="rn">Deepan &amp; Sharmili</div><p>Please turn your phone upright to view the invitation</p></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
