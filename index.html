@@ -261,11 +261,11 @@ footer a:hover{color:var(--ink)}
 .bird.rev>div{scale:-1 1}
 .bird i{position:absolute;display:block}
 .bird svg{display:block}
-@keyframes bfly{0%{transform:translate3d(var(--x0),var(--y0),0) scale(var(--s0,1));opacity:0}6%{opacity:1}70%{opacity:.9}88%{transform:translate3d(var(--x1),var(--y1),0) scale(.12);opacity:0}100%{transform:translate3d(var(--x1),var(--y1),0) scale(.12);opacity:0}}
+@keyframes bfly{0%{transform:translate3d(var(--x0),var(--y0),0) scale(var(--s0,1.5));opacity:0}6%{opacity:1}70%{opacity:.9}88%{transform:translate3d(var(--x1),var(--y1),0) scale(.12);opacity:0}100%{transform:translate3d(var(--x1),var(--y1),0) scale(.12);opacity:0}}
 @keyframes bbob{to{transform:translate3d(0,-8px,0)}}
 .bird.b1{--x0:-150px;--y0:58vh;--y0:58svh;--x1:24vw;--y1:69vh;--y1:69svh}
 .bird.b2{--x0:100vw;--y0:55vh;--y0:55svh;--x1:62vw;--y1:68vh;--y1:68svh}
-@media (min-width:1100px){.bird{--s0:1.4}}
+@media (min-width:1100px){.bird{--s0:2}}
 @media (max-width:700px){.bird.b1{--x1:4vw}.bird.b2{--x1:62vw}}
 
 /* portrait only: a phone held sideways sees a "turn your phone upright" note (web pages can't lock rotation) */
