@@ -148,6 +148,12 @@ svg{display:block}
 
 /* countdown */
 .count{text-align:center;padding-bottom:clamp(90px,13vw,150px)}
+/* evil eye charm on the Venue page: hangs from the leaf garland on a thin gold thread (twice the leaf garland's height) and swings with scrolling */
+.nazar{position:absolute;top:0;right:clamp(16px,6vw,90px);z-index:1;pointer-events:none;transform-origin:50% 0;will-change:transform}
+.nazar i{display:block;width:1px;transform-origin:50% 0;height:calc(2 * clamp(66px,9vw,112px));margin:0 auto;background:linear-gradient(#a8701e,#c9922f 60%,#8a5a44)}
+.nazar b{display:block;width:5px;height:5px;margin:-1px auto 0;border-radius:50%;background:#e8b84f}
+.nazar span{display:block;font-size:clamp(26px,2.8vw,34px);line-height:1;margin-top:-1px;text-align:center;filter:drop-shadow(0 3px 3px #1f4fa833)}
+@media(min-width:900px){.nazar i{height:calc(2 * clamp(53px,7.2vw,90px))}}
 .cdw{position:relative;max-width:620px;margin:0 auto;padding:clamp(60px,10vw,90px) 0}
 .park{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 6px;font-size:16px;font-weight:500;color:var(--rose);text-underline-offset:4px;text-decoration-color:#ecc9c6}
 .park svg{display:block;color:#2f5aa8}
@@ -422,6 +428,7 @@ footer a:hover{color:var(--ink)}
 
 <section class="sec venue" id="venue">
   <svg class="thor thorj" id="thorV" viewBox="0 0 3200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <div class="nazar" aria-hidden="true"><i></i><b></b><span>🧿</span></div>
   <svg class="kbg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <h2 class="h2 rv">Venue</h2>
   <div class="vcard rv">
@@ -464,6 +471,25 @@ footer a:hover{color:var(--ink)}
   const f = n => n.toFixed(1);
   /* everything animates for everyone: the phone's Reduce Motion setting is deliberately not honoured */
   const still = { matches: false };
+
+  /* evil eye pendulum: scrolling swings it sideways and bounces it up and down on its thread, then it settles;
+     runs only while the Venue page is on screen */
+  {
+    const n = document.querySelector('.nazar'), rope = n.querySelector('i'), bob = [n.querySelector('b'), n.querySelector('span')];
+    let a = 0, v = 0, y = 0, vy = 0, lastY = scrollY, on = false, raf = 0;
+    const step = t => {
+      const dy = Math.max(-60, Math.min(60, scrollY - lastY)); lastY = scrollY;
+      v += -0.018 * a - 0.06 * v - 0.05 * dy;                  /* sideways swing */
+      a = Math.max(-38, Math.min(38, a + v));
+      vy += -0.06 * y - 0.07 * vy + 0.16 * dy;                 /* thread stretch: springy bounce */
+      y = Math.max(-18, Math.min(30, y + vy));
+      n.style.transform = `rotate(${(a + Math.sin(t / 1300) * 2.2).toFixed(2)}deg)`;
+      rope.style.transform = `scaleY(${(1 + y / rope.offsetHeight).toFixed(4)})`;
+      bob.forEach(e => e.style.transform = `translateY(${y.toFixed(1)}px)`);
+      raf = on ? requestAnimationFrame(step) : 0;
+    };
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastY = scrollY; if (on && !raf) raf = requestAnimationFrame(step); }).observe(n.parentNode);
+  }
 
   /* shooting stars at natural, uneven moments: 2.5-5.5s apart, random start, angle, length of flight */
   {
