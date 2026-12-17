@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Deepan & Sharmili//Invitation//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reception@deepan-sharmili
+DTSTAMP:20261217T000000Z
+DTSTART:20270210T123000Z
+DTEND:20270210T153000Z
+SUMMARY:Deepan & Sharmili: Reception
+LOCATION:EN - Mahal\, A/C Thirumana Mandapam\, Gandhi Road\, Arni\, Tamil Nadu
+URL:https://banyanstudio.github.io/wedding-invite/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Deepan & Sharmili: Reception tomorrow
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+END:VCALENDAR
