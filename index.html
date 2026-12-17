@@ -211,7 +211,8 @@ footer a:hover{color:var(--ink)}
 
 /* first page in the site theme: ivory and peach, rose temple, thoranam, chakra */
 .cover .lights{height:clamp(66px,9vw,112px);z-index:2;filter:drop-shadow(0 6px 6px #7a3b1a22)}
-@media(min-width:900px){.thor,.cover .lights{height:clamp(53px,7.2vw,90px)}}
+/* PC: the garland is drawn 3200 wide so its height sets the scale; leaves (104 of 130 units) at 80% of the old size, never cut */
+@media(min-width:900px){.thor,.cover .lights{height:6.5vw;pointer-events:none}}
 .cover .stars{display:none}
 .kcov{top:32%;opacity:.16;z-index:0}
 .cover .scn,.cover .ttl{z-index:1}
@@ -290,6 +291,7 @@ footer a:hover{color:var(--ink)}
 
 /* cover: "Wedding invitation" sits with equal space to the leaf tips above and the names below */
 .ttl{padding-top:calc(clamp(66px,9vw,112px)*.73 + 22px + env(safe-area-inset-top))}
+@media (min-width:900px){.ttl{padding-top:calc(5.2vw + 22px + env(safe-area-inset-top))}}
 .ttl .k{margin-bottom:9px}
 /* very small phones (iPhone SE 1st gen, 320px): keep button icons and names clear */
 @media (max-width:340px){
@@ -338,7 +340,7 @@ footer a:hover{color:var(--ink)}
 <section class="intro" id="top" aria-label="Invitation">
   <div class="stage" id="stage">
     <svg class="land" id="land" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-    <svg class="thor" id="thor" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+    <svg class="thor" id="thor" viewBox="0 0 3200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
     <svg class="kbg kinv" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <div class="paper">
       <div class="inner" id="inner">
@@ -351,7 +353,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="cover" id="cover" aria-hidden="true">
       <svg class="stars" id="stars" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMin slice"></svg>
-      <svg class="lights" id="lights" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice"></svg>
+      <svg class="lights" id="lights" viewBox="0 0 3200 130" preserveAspectRatio="xMidYMin slice"></svg>
       <svg class="kbg kcov" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
       <div class="bird b1" style="--dl:0s;--y0:58svh;--y1:69svh"><div><i style="left:70px;top:0px"><svg width="36" height="21" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="1.1s" begin="0s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i><i style="left:36px;top:18px"><svg width="32" height="18" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="1.15s" begin="0.2s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i><i style="left:2px;top:36px"><svg width="28" height="16" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="1.05s" begin="0.4s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i></div></div>
       <div class="bird b2 rev" style="--dl:-5s;--y0:55svh;--y1:68svh"><div><i style="left:80px;top:10px"><svg width="31" height="18" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="1.3s" begin="0s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i><i style="left:30px;top:0px"><svg width="24" height="14" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="0.95s" begin="0.5s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i><i style="left:0px;top:40px"><svg width="27" height="15" viewBox="0 0 28 16"><path fill="none" stroke="#8a5a44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><animate attributeName="d" dur="1.4s" begin="0.2s" repeatCount="indefinite" values="M6 5Q10 3 14 10Q18 3 22 5;M6 12Q10 12 14 9Q18 12 22 12;M6 5Q10 3 14 10Q18 3 22 5"/></path></svg></i></div></div>
@@ -380,7 +382,7 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <div class="band">
-<svg class="thor thorj" id="thorJ" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+<svg class="thor thorj" id="thorJ" viewBox="0 0 3200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
 <section class="sec" id="events">
   <svg class="kbg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <h2 class="h2 rv">Join us</h2>
@@ -419,7 +421,7 @@ footer a:hover{color:var(--ink)}
 </div>
 
 <section class="sec venue" id="venue">
-  <svg class="thor thorj" id="thorV" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
+  <svg class="thor thorj" id="thorV" viewBox="0 0 3200 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true"></svg>
   <svg class="kbg" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
   <h2 class="h2 rv">Venue</h2>
   <div class="vcard rv">
@@ -512,19 +514,19 @@ footer a:hover{color:var(--ink)}
 
   /* ---------- mango-leaf thoranam with marigolds ---------- */
   {
-    let t = '<path d="M-10 9Q400 16 800 9T1610 9V0H-10Z" fill="#a9662a"/>';
-    t += '<path d="M-10 6Q400 13 800 6T1610 6" fill="none" stroke="#e0a352" stroke-width="5"/>';
-    t += '<path d="M-10 6Q400 13 800 6T1610 6" fill="none" stroke="#8a4f1c" stroke-width="5" stroke-dasharray="3 5"/>';
+    let t = '<path d="M-10 9Q400 16 800 9T1600 9T2400 9T3210 9V0H-10Z" fill="#a9662a"/>';
+    t += '<path d="M-10 6Q400 13 800 6T1600 6T2400 6T3210 6" fill="none" stroke="#e0a352" stroke-width="5"/>';
+    t += '<path d="M-10 6Q400 13 800 6T1600 6T2400 6T3210 6" fill="none" stroke="#8a4f1c" stroke-width="5" stroke-dasharray="3 5"/>';
     seed = 3;
     let flowers = '';
-    for (let x = 10, i = 0; x < 1600; x += 44, i++) {
+    for (let x = 10, i = 0; x < 3200; x += 44, i++) {
       t += leaf(x, 9, (R() - .5) * 10, .92 + R() * .2);
       flowers += mg(x + 22, 13, 10.5, i % 2) + `<path d="M${x + 22} 23v16" stroke="#e8a24a" stroke-width="1.2"/>` + mg(x + 22, 44, 7.5, !(i % 2));
     }
     const NS = 'http://www.w3.org/2000/svg', sym = document.createElementNS(NS, 'symbol');
-    sym.id = 'thorS'; sym.setAttribute('viewBox', '0 0 1600 130'); sym.innerHTML = t + flowers;
+    sym.id = 'thorS'; sym.setAttribute('viewBox', '0 0 3200 130'); sym.innerHTML = t + flowers;
     document.querySelector('svg[width="0"]').appendChild(sym);
-    const useT = '<use href="#thorS" width="1600" height="130"/>';
+    const useT = '<use href="#thorS" width="3200" height="130"/>';
     el('thor').innerHTML = el('lights').innerHTML = useT;
   }
 
