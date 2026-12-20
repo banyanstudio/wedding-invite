@@ -120,6 +120,8 @@ svg{display:block}
 .ev h3{font-size:clamp(25px,3.3vw,31px);font-weight:600;letter-spacing:-.025em;line-height:1.15;margin:10px 0 6px;padding-right:60px}
 .ev .t{font-size:19px;color:var(--sub);font-variant-numeric:lining-nums}
 .ev .deco{position:absolute;right:-6px;bottom:-8px;width:104px;height:104px;pointer-events:none}
+/* the sunrise sits on the card's bottom edge: its base (y82 of 100) lands at the edge, no band below it */
+.ev.morn .deco{bottom:calc(-104px * 18 / 100)}
 .cal{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#ffffffcc;color:var(--rose);border:1px solid #f0d6cf;transition:transform .2s}
 .ev.morn .cal{color:var(--marid);border-color:#f5dcb8}
 .cal:hover{transform:scale(1.06)}
