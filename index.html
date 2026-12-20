@@ -255,7 +255,7 @@ footer a:hover{color:var(--ink)}
 /* shooting stars: thin gold streaks rising from bottom left to top right */
 /* shooting stars: JS fires one at a random moment (every 2.5-5.5s) from a random spot and angle */
 .ss{position:absolute;left:var(--x);top:var(--y);z-index:0;transform:rotate(var(--a,-28deg));transform-origin:0 50%;pointer-events:none}
-.ss i{position:absolute;display:block;width:clamp(110px,14vw,220px);height:2.5px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#fff,#ffe29a 10%,#f8c868 40%,rgba(248,200,104,0));box-shadow:0 0 10px #ffd27a,0 0 3px #fff6dc;transform-origin:100% 50%}
+.ss i{position:absolute;display:block;width:clamp(110px,14vw,220px);height:2.5px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#e8a0a8,#a3364a 12%,#8a2438 45%,rgba(138,36,56,0));box-shadow:0 0 8px #a3364a99,0 0 2px #f3c4c8;transform-origin:100% 50%}
 .ss.go i{animation:ssgo var(--d,.95s) cubic-bezier(.3,.2,.7,1) forwards}
 @keyframes ssgo{0%{transform:translate3d(0,0,0) scaleX(.2);opacity:0}8%{opacity:1}63%{opacity:1}100%{transform:translate3d(max(300px,65vw),0,0) scaleX(1.25);opacity:0}}
 
@@ -304,6 +304,23 @@ footer a:hover{color:var(--ink)}
   .ttl{gap:12px}
   .ttl .n{font-size:min(15vw,50px)}
 }
+/* "Little details you may have missed": the gold i on the last page */
+.dtl-b{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;width:32px;height:32px;border-radius:50%;
+  border:1.5px solid #e0b25a;background:#fffaf3e6;color:#a3364a;font:400 17px/1 "Marcellus",Georgia,serif;display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 2px 10px #a3364a22;animation:dtlglow 3.2s ease-in-out infinite}
+.dtl-b:hover{transform:scale(1.06)}
+@keyframes dtlglow{0%,100%{box-shadow:0 2px 10px #a3364a22,0 0 0 0 #f8c86866}50%{box-shadow:0 2px 10px #a3364a22,0 0 0 6px #f8c86800}}
+.dtl{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(60px + env(safe-area-inset-bottom));z-index:6;width:min(320px,calc(100% - 36px));box-sizing:border-box;
+  padding:18px 18px 10px;border-radius:18px;background:#fffaf3;border:1px solid #f0d6cf;box-shadow:0 14px 40px #7a3b1a2e;text-align:left;
+  opacity:0;transform:translateY(8px) scale(.97);transform-origin:100% 100%;pointer-events:none;transition:opacity .25s,transform .25s}
+.dtl.on{opacity:1;transform:none;pointer-events:auto}
+.dtl h3{margin:0 26px 10px 0;font:400 18px/1.3 "Marcellus",Georgia,serif;color:#a3364a}
+.dtl ul{list-style:none;margin:0;padding:0}
+.dtl li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #f3e2da;font-size:14.5px;line-height:1.35;color:#4a3733}
+.dtl li .e{font-size:20px;width:26px;text-align:center;flex:none}
+.dtl li div{flex:1}.dtl li small{display:block;font-size:12.5px;color:#9a7466}
+.dtl li button{flex:none;border:0;border-radius:99px;padding:7px 12px;background:#b83d58;color:#fff;font:600 12.5px var(--sans,system-ui);cursor:pointer}
+.dtl .x{position:absolute;top:10px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:none;color:#9a7466;font-size:20px;cursor:pointer}
 
 </style>
 </head>
@@ -441,6 +458,17 @@ footer a:hover{color:var(--ink)}
     <svg class="kolam" id="kolam" viewBox="-200 -200 400 400" aria-hidden="true"></svg>
     <p class="cd" id="cd"><span class="num" id="cdN">60</span><span class="unit" id="cdU">days to go</span></p>
   </div>
+  <button class="dtl-b" aria-label="Little details you may have missed" aria-expanded="false">i</button>
+  <div class="dtl" role="dialog" aria-label="Little details you may have missed">
+    <button class="x" aria-label="Close">×</button>
+    <h3>Little details you may have missed</h3>
+    <ul>
+      <li><span class="e">🌠</span><div>Shooting stars across the sky<small>First page</small></div><button data-go="top">Show me</button></li>
+      <li><span class="e">🕊️</span><div>Birds flying along the horizon, behind the temple<small>First page</small></div><button data-go="top">Show me</button></li>
+      <li><span class="e">🧿</span><div>The swinging evil eye charm<small>Venue page</small></div><button data-go="venue">Show me</button></li>
+      <li><span class="e">🌸</span><div>Falling petals<small>Every page, all around you</small></div></li>
+    </ul>
+  </div>
 </section>
 </main>
 
@@ -461,6 +489,19 @@ footer a:hover{color:var(--ink)}
   const f = n => n.toFixed(1);
   /* everything animates for everyone: the phone's Reduce Motion setting is deliberately not honoured */
   const still = { matches: false };
+
+  /* "Little details" card: the gold i opens it; Show me scrolls to where the detail is */
+  {
+    const b = document.querySelector('.dtl-b'), card = document.querySelector('.dtl');
+    const set = on => { card.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+    b.onclick = e => { e.stopPropagation(); set(!card.classList.contains('on')); };
+    card.querySelector('.x').onclick = () => set(false);
+    document.addEventListener('click', e => { if (!card.contains(e.target) && e.target !== b) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    card.querySelectorAll('[data-go]').forEach(x => x.onclick = () => { set(false);
+      if (x.dataset.go === 'top') scrollTo({ top: 0, behavior: 'smooth' });
+      else el('venue').scrollIntoView({ behavior: 'smooth' }); });
+  }
 
   /* evil eye pendulum: scrolling swings it sideways and bounces it up and down on its thread, then it settles;
      runs only while the Venue page is on screen */
