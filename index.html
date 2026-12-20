@@ -254,8 +254,8 @@ footer a:hover{color:var(--ink)}
 
 /* shooting stars: thin gold streaks rising from bottom left to top right */
 /* shooting stars: JS fires one at a random moment (every 2.5-5.5s) from a random spot and angle */
-.ss{position:absolute;left:var(--x);top:var(--y);z-index:0;transform:rotate(var(--a,-28deg));transform-origin:0 50%;pointer-events:none;opacity:.3}
-.ss i{position:absolute;display:block;width:clamp(110px,14vw,220px);height:2.5px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#fff3c4,#f2b84b 12%,#c96a3e 30%,#a3364a 55%,rgba(138,36,56,0));box-shadow:0 0 8px #e0a24a99,0 0 2px #ffe9b0;transform-origin:100% 50%}
+.ss{position:absolute;left:var(--x);top:var(--y);z-index:0;transform:rotate(var(--a,-28deg));transform-origin:0 50%;pointer-events:none}
+.ss i{position:absolute;display:block;width:clamp(110px,14vw,220px);height:2.5px;border-radius:2px;opacity:0;background:linear-gradient(270deg,#fff,#ffe29a 10%,#f8c868 40%,rgba(248,200,104,0));box-shadow:0 0 10px #ffd27a,0 0 3px #fff6dc;transform-origin:100% 50%}
 .ss.go i{animation:ssgo var(--d,.95s) cubic-bezier(.3,.2,.7,1) forwards}
 @keyframes ssgo{0%{transform:translate3d(0,0,0) scaleX(.2);opacity:0}8%{opacity:1}63%{opacity:1}100%{transform:translate3d(max(300px,65vw),0,0) scaleX(1.25);opacity:0}}
 
