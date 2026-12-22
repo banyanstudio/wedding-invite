@@ -87,6 +87,11 @@ svg{display:block}
 }
 .hint{position:absolute;left:0;right:0;bottom:calc(max(3svh,16px) + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:#8a3b2e;z-index:4}
 .hint svg{margin:6px auto 0;animation:nudge 1.6s ease-in-out infinite}
+/* "Tap to open": the hint is a button, and a tap anywhere on the cover opens it too */
+button.hint{display:block;width:100%;margin:0;padding:8px 0;border:0;background:none;font:inherit;font-size:13px;color:#8a3b2e;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.hint svg{display:block}
+.stage:not(.opened) .cover{cursor:pointer}
+.opened .hint{visibility:hidden}
 @keyframes nudge{50%{transform:translateY(5px)}}
 
 .fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.5s ease-in-out infinite alternate}
@@ -160,10 +165,11 @@ svg{display:block}
 /* countdown */
 .count{text-align:center;padding-bottom:clamp(90px,13vw,150px)}
 /* evil eye charm on the Venue page: hangs from the leaf garland on a thin gold thread (1.6x the leaf garland's height) and swings with scrolling */
-.nazar{position:absolute;top:0;right:clamp(16px,6vw,90px);z-index:1;pointer-events:none;transform-origin:50% 0;will-change:transform}
-.nazar i{display:block;width:1px;transform-origin:50% 0;height:calc(1.6 * clamp(66px,9vw,112px));margin:0 auto;background:linear-gradient(#a8701e,#c9922f 60%,#8a5a44)}
+.nazar{position:absolute;top:0;right:clamp(16px,6vw,90px);z-index:1;pointer-events:none;transform-origin:50% 0;rotate:var(--nazar-angle,0deg);will-change:rotate}
+.nazar i{display:block;width:1px;transform-origin:50% 0;scale:1 var(--nazar-length,1);height:calc(1.6 * clamp(66px,9vw,112px));margin:0 auto;background:linear-gradient(#a8701e,#c9922f 60%,#8a5a44)}
+.nazar b,.nazar span{translate:0 var(--nazar-drop,0px)}
 .nazar b{display:block;width:5px;height:5px;margin:-1px auto 0;border-radius:50%;background:#e8b84f}
-.nazar span{display:block;font-size:clamp(26px,2.8vw,34px);line-height:1;margin-top:-1px;text-align:center;filter:drop-shadow(0 3px 3px #1f4fa833)}
+.nazar span{rotate:var(--nazar-spin,0deg);transform-origin:50% 0;display:block;font-size:clamp(26px,2.8vw,34px);line-height:1;margin-top:-1px;text-align:center;filter:drop-shadow(0 3px 3px #1f4fa833)}
 @media(min-width:900px){.nazar i{height:calc(1.6 * clamp(53px,7.2vw,90px))}}
 .cdw{position:relative;max-width:620px;margin:0 auto;padding:clamp(60px,10vw,90px) 0}
 .park{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:16px;padding:0 6px;font-size:16px;font-weight:500;color:var(--rose);text-underline-offset:4px;text-decoration-color:#ecc9c6}
@@ -411,9 +417,9 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
     <div class="flash" id="flash" aria-hidden="true"></div>
-    <p class="hint" id="hint" aria-hidden="true">Scroll to open
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-    </p>
+    <button type="button" class="hint" id="hint" aria-label="Open the invitation">Tap to open
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
   </div>
 </section>
 
@@ -522,23 +528,63 @@ footer a:hover{color:var(--ink)}
       else el('venue').scrollIntoView({ behavior: 'smooth' }); });
   }
 
-  /* evil eye pendulum: scrolling swings it sideways and bounces it up and down on its thread, then it settles;
-     runs only while the Venue page is on screen */
+  /* touch wood charm (nazar), "bungee": a weight on an elastic cord. The page's motion makes it lag behind on screen,
+     so it bounces up and down and sways at once, then settles to complete stillness (no idle wave).
+     Never flips over the pin, swings past about 19 degrees or stretches past 30%.
+     Runs only while the Venue page is on screen and the tab is visible. Reduce Motion is not honoured (see `still`). */
   {
-    const n = document.querySelector('.nazar'), rope = n.querySelector('i'), bob = [n.querySelector('b'), n.querySelector('span')];
-    let a = 0, v = 0, y = 0, vy = 0, lastY = scrollY, on = false, raf = 0;
-    const step = t => {
-      const dy = Math.max(-60, Math.min(60, scrollY - lastY)); lastY = scrollY;
-      v += -0.02 * a - 0.08 * v - 0.012 * dy;                  /* small sideways sway */
-      a = Math.max(-12, Math.min(12, a + v));
-      vy += -0.07 * y - 0.04 * vy + 0.1 * dy;  /* springy bounce: drops and rises past rest both ways */
-      y = Math.max(-26, Math.min(34, y + vy));
-      n.style.transform = `rotate(${(a + Math.sin(t / 1300) * 1.5).toFixed(2)}deg)`;
-      rope.style.transform = `scaleY(${(1 + y / rope.offsetHeight).toFixed(4)})`;
-      bob.forEach(e => e.style.transform = `translateY(${y.toFixed(1)}px)`);
-      raf = on ? requestAnimationFrame(step) : 0;
-    };
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; lastY = scrollY; if (on && !raf) raf = requestAnimationFrame(step); }).observe(n.parentNode);
+    const charm = document.querySelector('.nazar');
+    const thread = charm && charm.querySelector('i');
+    if (thread) {
+      const venue = charm.parentElement;
+      const G = 1300, KS = 150, STRETCH = G / KS;   /* rests about 9 px stretched; bounces about 2 times a second */
+      let L = Math.max(1, thread.offsetHeight);
+      let x = 0, y = L, vx = 0, vy = 0, spin = 0;
+      let lastY = window.scrollY, lastTime = null, frame = null, visible = false;
+
+      const render = () => {
+        const len = Math.hypot(x, y);
+        charm.style.setProperty('--nazar-angle', (-Math.atan2(x, y) * 180 / Math.PI).toFixed(3) + 'deg');
+        charm.style.setProperty('--nazar-length', (len / L).toFixed(5));
+        charm.style.setProperty('--nazar-drop', (len - L).toFixed(2) + 'px');
+        charm.style.setProperty('--nazar-spin', spin.toFixed(2) + 'deg');
+      };
+      const reset = () => {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = lastTime = null;
+        lastY = window.scrollY;
+        x = vx = vy = spin = 0; y = L;
+        render();
+      };
+      const step = now => {
+        frame = null;
+        const dt = lastTime === null ? 1 / 60 : Math.min(1 / 30, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+        const dy = Math.max(-40, Math.min(40, window.scrollY - lastY));   /* a jump must not fling it */
+        lastY = window.scrollY;
+        y += dy * 0.45; x += dy * 0.06;               /* the page moved: the charm lags behind on screen */
+        const d = Math.hypot(x, y) || 1e-6, rest = L - STRETCH;
+        const f = d > rest ? -KS * (d - rest) / d : 0; /* elastic only pulls, never pushes */
+        vx += f * x * dt;
+        vy += (f * y + G) * dt;
+        const damp = Math.exp(-1.15 * dt); vx *= damp; vy *= damp;
+        x += vx * dt; y += vy * dt;
+        const dd = Math.hypot(x, y), max = L * 1.3;
+        if (dd > max) { x *= max / dd; y *= max / dd; vx *= 0.5; vy *= 0.5; }
+        if (y < L * 0.6) { y = L * 0.6; if (vy < 0) vy *= -0.3; }
+        if (Math.abs(x) > y * 0.35) { x = Math.sign(x) * y * 0.35; vx *= -0.3; }
+        spin += (-vx * 0.02 - spin) * 0.15;           /* the eye twists a little as it swings */
+        if (!dy && Math.hypot(vx, vy) < 0.4 && Math.abs(Math.hypot(x, y) - L) < 0.3 && Math.abs(x) < 0.3) { reset(); return; }
+        render();
+        frame = requestAnimationFrame(step);
+      };
+      const wake = () => { if (visible && !document.hidden && !still.matches && frame === null) frame = requestAnimationFrame(step); };
+
+      new ResizeObserver(() => { L = Math.max(1, thread.offsetHeight); reset(); }).observe(thread);
+      new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; reset(); }).observe(venue);
+      window.addEventListener('scroll', wake, { passive: true });
+      document.addEventListener('visibilitychange', reset);
+    }
   }
 
   /* shooting stars at natural, uneven moments: 2.5-5.5s apart, random start, angle, length of flight */
@@ -848,6 +894,27 @@ footer a:hover{color:var(--ink)}
   };
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
   addEventListener('scroll', ask, { passive: true });
+
+  /* Tap to open: glide through the opening (temple, lit door, dawn) and land on the message page.
+     The animation is the same one scrolling drives; any touch, wheel or key during the glide hands control back. */
+  {
+    let glide = 0;
+    const stop = () => { if (glide) { cancelAnimationFrame(glide); glide = 0; } };
+    const open = () => {
+      const span = intro.offsetHeight - stage.offsetHeight, top = intro.getBoundingClientRect().top + scrollY;
+      const from = scrollY, to = top + span, dist = to - from;
+      if (dist < 4) return;
+      const dur = 3400 * Math.min(1, dist / span) + 400, t0 = performance.now();
+      stop();
+      const f = now => { const k = Math.min(1, (now - t0) / dur);
+        scrollTo({ top: from + dist * k, behavior: 'instant' });   /* linear: an even, steady glide */
+        glide = k < 1 ? requestAnimationFrame(f) : 0; };
+      glide = requestAnimationFrame(f);
+    };
+    hint.addEventListener('click', e => { e.stopPropagation(); open(); });
+    cover.addEventListener('click', () => { if (!stage.classList.contains('opened')) open(); });
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, stop, { passive: true }));
+  }
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('idle', !e.isIntersecting)), { rootMargin: '100px' });
     document.querySelectorAll('.kbg, .sec').forEach(x => io.observe(x));
