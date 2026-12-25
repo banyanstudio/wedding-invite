@@ -186,7 +186,9 @@ button.hint svg{display:block}
 #events,.venue{overflow:clip}
 #events>*:not(.kbg),.venue>.h2,.venue>.vcard{position:relative;z-index:1}
 .kolam{position:absolute;left:50%;top:50%;width:min(96vw,560px);height:min(96vw,560px);margin:calc(min(96vw,560px) / -2) 0 0 calc(min(96vw,560px) / -2);opacity:.42;pointer-events:none}
-.on .kolam{animation:spin 120s linear infinite;will-change:transform}
+/* the outer box stays still and clips: the turning corners must not stretch the page */
+.kolam{overflow:hidden;overflow:clip}
+.on .kolam>div{animation:spin 120s linear infinite;will-change:transform}
 @keyframes spin{to{transform:rotate(360deg)}}
 .cd{position:relative}
 .num{display:block;font-weight:700;font-size:clamp(130px,36vw,260px);line-height:.9;letter-spacing:-.065em;font-variant-numeric:lining-nums;
@@ -479,7 +481,7 @@ footer a:hover{color:var(--ink)}
 
 <section class="sec count" id="count">
   <div class="cdw">
-    <div class="kolam" aria-hidden="true"><svg id="kolam" viewBox="-200 -200 400 400"></svg></div>
+    <div class="kolam" aria-hidden="true"><div><svg id="kolam" viewBox="-200 -200 400 400"></svg></div></div>
     <p class="cd" id="cd"><span class="num" id="cdN">60</span><span class="unit" id="cdU">days to go</span></p>
   </div>
   <button class="dtl-b" aria-label="Little details you may have missed" aria-expanded="false">i</button>
